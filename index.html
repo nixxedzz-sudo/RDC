@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red Dead Depention - v0.5</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="menu-screen" class="screen">
+    <canvas id="menu-bg"></canvas>
+    <div class="menu-overlay">
+      <div class="menu-panel">
+        <div class="eyebrow">FRONTIER • WEST EDITION</div>
+        <h1 class="game-title">RED DEAD<br />DEPENTION</h1>
+        <p class="subtitle">Atravesse as trilhas de poeira, enfrente o ciclo do dia e da noite e cuide da sua montaria.</p>
+        <button id="play-btn" class="btn btn-primary">Jogar</button>
+        <button id="controls-btn" class="btn">Controles</button>
+
+        <div id="controls-panel" class="controls-panel hidden">
+          <div class="controls-header">
+            <h2>Controles</h2>
+            <button id="close-controls-btn" class="btn-icon" aria-label="Fechar">✕</button>
+          </div>
+          <ul class="controls-list">
+            <li><span>Mover</span><strong>WASD / Setas</strong></li>
+            <li><span>Correr / Galopar</span><strong>Shift</strong></li>
+            <li><span>Montar / Desmontar</span><strong>Espaço / E</strong></li>
+            <li><span>Chamar cavalo</span><strong>F</strong></li>
+            <li><span>Acender fogueira</span><strong>Y</strong></li>
+            <li><span>Menu / Pausar</span><strong>ESC</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="game-screen" class="screen hidden">
+    <canvas id="game-canvas"></canvas>
+
+    <div class="hud-top">
+      <div id="status-badge" class="hud-tag">🤠 A pé</div>
+      <div id="time-badge" class="hud-tag">☀️ Dia • 11:30</div>
+    </div>
+
+    <div class="minimap-wrapper">
+      <canvas id="minimap-canvas" width="200" height="200"></canvas>
+    </div>
+
+    <div class="vitals">
+      <div class="vital-row hp">
+        <span class="vital-icon">❤</span>
+        <div class="vital-track"><div id="hp-bar-fill" class="vital-fill"></div></div>
+        <span id="hp-text" class="vital-value">100</span>
+      </div>
+      <div class="vital-row stamina">
+        <span class="vital-icon">⚡</span>
+        <div class="vital-track"><div id="stamina-bar-fill" class="vital-fill"></div></div>
+        <span id="stamina-text" class="vital-value">100</span>
+      </div>
+    </div>
+
+    <div class="key-hints">
+      <span><b>Shift</b> Correr</span>
+      <span><b>E</b> Montar</span>
+      <span><b>F</b> Chamar</span>
+      <span><b>ESC</b> Menu</span>
+    </div>
+  </section>
+
+  <div id="death-overlay" class="death-overlay hidden">
+    <div id="death-banner" class="death-banner">VOCÊ MORREU</div>
+  </div>
+
+  <div class="version-tag">Versão 0.5</div>
+
+  <script src="js/world-data.js"></script>
+  <script src="js/nucleo.js"></script>
+  <script src="js/entidades.js"></script>
+  <script src="js/controles.js"></script>
+  <script src="js/cenario.js"></script>
+  <script src="js/construcoes.js"></script>
+  <script src="js/personagens.js"></script>
+  <script src="js/interface.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
